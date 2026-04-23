@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { getSkills, createSkill, updateSkill, deleteSkill } from '../controllers/skillsController.js';
+import auth from '../middleware/auth.js';
+
+const router = Router();
+
+router.get('/', getSkills);
+router.post('/', auth, createSkill);
+router.put('/:id', auth, updateSkill);
+router.delete('/:id', auth, deleteSkill);
+
+export default router;
